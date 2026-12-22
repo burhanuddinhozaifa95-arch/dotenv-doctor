@@ -18,6 +18,7 @@ Run `dotenv-doctor rules` at any time to see the live list from your installed v
 | `empty-value` | `warning` | enabled | Key is assigned an empty value (ignored on example/template files). |
 | `lowercase-key` | `info` | enabled | Key contains lowercase characters instead of `UPPER_SNAKE_CASE`. |
 | `unsorted-keys` | `info` | opt-in | Keys are not sorted alphabetically. Enable via `--enable unsorted-keys`. |
+| `port-out-of-range` | `warning` | opt-in | Require `PORT` and `*_PORT` to be decimal integers from 1 to 65535. Empty values and placeholders such as `<CHANGE_ME>` are skipped. Enable with `--enable port-out-of-range`. |
 
 ## Diff Findings
 
