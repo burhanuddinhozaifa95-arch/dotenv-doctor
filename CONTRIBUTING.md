@@ -9,7 +9,7 @@ Requirements: Python 3.10+ (no external packages needed).
 ```bash
 git clone https://github.com/burhanuddinhozaifa95-arch/dotenv-doctor.git
 cd dotenv-doctor
-pip install --no-build-isolation --no-deps -e .
+pip install -e .
 python -m unittest discover -s tests -v
 ```
 
