@@ -70,3 +70,4 @@ class TestParser(unittest.TestCase):
         self.assertTrue(is_example_filename("app.env.template"))
         self.assertFalse(is_example_filename(".env"))
         self.assertFalse(is_example_filename(".env.local"))
+if __name__ == "__main__":    unittest.main()
