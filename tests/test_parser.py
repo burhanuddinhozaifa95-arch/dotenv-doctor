@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
+from pathlib import Path
 
-from dotenv_doctor.parser import is_example_filename, parse_text
+from dotenv_doctor.parser import is_example_filename, parse_file, parse_text
+from dotenv_doctor.rules import run_rules
 
 
 class TestParser(unittest.TestCase):
@@ -15,7 +18,10 @@ class TestParser(unittest.TestCase):
         self.assertEqual(env.as_dict(), {"APP_NAME": "myapp", "PORT": "8080"})
 
     def test_handles_quoted_values_and_escapes(self) -> None:
-        text = 'MSG="hello \\"world\\"\\nnext"\nRAW=\'a\\nb\'\n'
+        text = (
+            'MSG="hello ' + chr(92) + '"world' + chr(92) + '"' + chr(92) + 'nnext"' + chr(10)
+            + "RAW='a" + chr(92) + "nb'" + chr(10)
+        )
         env = parse_text(text)
         self.assertEqual(env.as_dict()["MSG"], 'hello "world"\nnext')
         self.assertEqual(env.as_dict()["RAW"], "a\\nb")
@@ -51,6 +57,15 @@ class TestParser(unittest.TestCase):
         env = parse_text("A=1\r\nB=2\n")
         self.assertTrue(env.entries[0].has_crlf)
         self.assertFalse(env.entries[1].has_crlf)
+
+    def test_strips_utf8_bom_from_text_and_file(self) -> None:
+        env = parse_text("\ufeffAPP_NAME=myapp\n", path=".env")
+        self.assertEqual(env.as_dict(), {"APP_NAME": "myapp"})
+        self.assertEqual(run_rules(env), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / ".env"
+            path.write_bytes(b"\xef\xbb\xbfAPP_NAME=myapp\n")
+            self.assertEqual(parse_file(path).as_dict(), {"APP_NAME": "myapp"})
 
     def test_example_filename_detection(self) -> None:
         self.assertTrue(is_example_filename(".env.example"))
