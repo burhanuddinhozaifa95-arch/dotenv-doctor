@@ -18,7 +18,10 @@ class TestParser(unittest.TestCase):
         self.assertEqual(env.as_dict(), {"APP_NAME": "myapp", "PORT": "8080"})
 
     def test_handles_quoted_values_and_escapes(self) -> None:
-        text = 'MSG="hello \"world\"\nnext"\nRAW=\'a\nb\'\n'
+        text = (
+            'MSG="hello ' + chr(92) + '"world' + chr(92) + '"' + chr(92) + 'nnext"' + chr(10)
+            + "RAW='a" + chr(92) + "nb'" + chr(10)
+        )
         env = parse_text(text)
         self.assertEqual(env.as_dict()["MSG"], 'hello "world"\nnext')
         self.assertEqual(env.as_dict()["RAW"], "a\\nb")
@@ -70,4 +73,7 @@ class TestParser(unittest.TestCase):
         self.assertTrue(is_example_filename("app.env.template"))
         self.assertFalse(is_example_filename(".env"))
         self.assertFalse(is_example_filename(".env.local"))
-if __name__ == "__main__":    unittest.main()
+
+
+if __name__ == "__main__":
+    unittest.main()
