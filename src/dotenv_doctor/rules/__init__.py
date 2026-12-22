@@ -13,6 +13,7 @@ from .hygiene import (
     WhitespaceAroundEqualsRule,
 )
 from .keys import InvalidKeyRule, LowercaseKeyRule, UnsortedKeysRule
+from .ports import PortOutOfRangeRule
 from .secrets import SecretInExampleRule
 from .syntax import InvalidLineRule, TrailingJunkAfterQuoteRule, UnclosedQuoteRule
 
@@ -28,6 +29,7 @@ ALL_RULES: tuple[Rule, ...] = (
     EmptyValueRule(),
     LowercaseKeyRule(),
     UnsortedKeysRule(),
+    PortOutOfRangeRule(),
     SecretInExampleRule(),
 )
 
