@@ -172,7 +172,7 @@ def parse_line(line_number: int, raw_line: str, *, has_crlf: bool = False) -> En
 def parse_text(text: str, path: str = "<memory>") -> EnvFile:
     """Parse raw .env text into an EnvFile."""
     entries: list[EnvEntry] = []
-    for idx, line in enumerate(text.splitlines(keepends=True), start=1):
+    for idx, line in enumerate(text.removeprefix("\ufeff").splitlines(keepends=True), start=1):
         has_crlf = line.endswith("\r\n")
         if has_crlf:
             clean_line = line[:-2]
@@ -187,6 +187,6 @@ def parse_text(text: str, path: str = "<memory>") -> EnvFile:
 def parse_file(path: str | Path) -> EnvFile:
     """Read and parse a .env file using UTF-8 encoding."""
     file_path = Path(path)
-    with file_path.open("r", encoding="utf-8", newline="") as handle:
+    with file_path.open("r", encoding="utf-8-sig", newline="") as handle:
         content = handle.read()
     return parse_text(content, path=str(path))
