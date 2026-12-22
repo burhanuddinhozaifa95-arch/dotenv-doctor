@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a parsing, linting, diff, fix, or redact bug.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Include the command you ran and a **redacted** snippet (never paste real secrets!).
+      placeholder: |
+        Command: dotenv-doctor lint .env.example
+        Input:
+        PORT = 3000
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Python 3.12, Windows 11 / Ubuntu 24.04 / macOS
+    validations:
+      required: true

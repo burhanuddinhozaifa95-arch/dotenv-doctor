@@ -1,0 +1,7 @@
+- id: dotenv-doctor-lint
+  name: dotenv-doctor lint
+  description: Lint .env* files for syntax issues, duplicates, and leaked secrets in templates.
+  entry: dotenv-doctor lint
+  language: python
+  types: [file]
+  files: (^|/)\.env(\..+)?$

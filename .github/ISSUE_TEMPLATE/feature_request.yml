@@ -1,0 +1,23 @@
+name: Feature or rule proposal
+description: Propose a new lint rule, output formatter, or CLI feature.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What real .env mistake or workflow gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the rule ID, severity, config options, or CLI flags if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples (pass vs fail)
+      description: Show redacted lines that should trigger and lines that should pass.
